@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy New Year, My Love❤️</title>
+    <style>
+        /* General Setup */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Georgia', serif; /* More romantic font */
+        }
+
+        body {
+            /* Baby Pink Gradient Background */
+            background: linear-gradient(135deg, #fff0f5 0%, #ffdee9 100%);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            color: #d63384;
+        }
+
+        /* Floating Hearts Animation Background */
+        .heart-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .floating-emoji {
+            position: absolute;
+            font-size: 20px;
+            animation: float 6s linear infinite;
+            opacity: 0.6;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* Content Card */
+        .glass-card {
+            position: relative;
+            z-index: 1;
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(10px);
+            padding: 40px;
+            border-radius: 30px;
+            box-shadow: 0 15px 35px rgba(255, 182, 193, 0.4);
+            text-align: center;
+            max-width: 90%;
+            width: 450px;
+            border: 2px solid rgba(255, 255, 255, 0.8);
+            animation: slideUp 1.5s ease-out;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            color: #ff4d6d;
+        }
+
+        .year-text {
+            font-size: 4rem;
+            font-weight: bold;
+            color: #ff758c;
+            display: block;
+            margin: 10px 0;
+            text-shadow: 2px 2px #fff;
+        }
+
+        .message {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #7d5a5a;
+            margin-bottom: 25px;
+            font-style: italic;
+        }
+
+        .emoji-row {
+            font-size: 1.5rem;
+            margin: 15px 0;
+        }
+
+        .love-btn {
+            background-color: #ff758c;
+            color: white;
+            padding: 15px 35px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            box-shadow: 0 5px 15px rgba(255, 117, 140, 0.4);
+        }
+
+        .love-btn:hover {
+            background-color: #ff4d6d;
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(255, 77, 109, 0.5);
+        }
+
+        .scratch-container {
+    position: relative;
+    width: 300px;
+    height: 100px;
+    margin: 30px auto;
+    background: #fff;
+    border-radius: 15px;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 5px 15px rgba(255, 182, 193, 0.4);
+}
+
+.hidden-message {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.5rem;
+    color: #ff4d6d;
+    font-weight: bold;
+}
+
+#scratchCanvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    cursor: crosshair;
+    touch-action: none;
+}
+.envelope-wrapper {
+    position: relative;
+    width: 300px;
+    height: 300px;
+    margin: 50px auto;
+    cursor: pointer;
+}
+
+.envelope {
+    width: 200px;
+    height: 140px;
+    background: #ffc0cb;
+    margin: 80px auto;
+    position: relative;
+    border-radius: 5px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: 0.5s;
+    z-index: 5;
+}
+
+.heart-seal {
+    font-size: 2rem;
+    animation: pulse 1.5s infinite;
+}
+
+/* The Flower Logic */
+.flower {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    transition: 1.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    z-index: 2;
+}
+
+.petal {
+    width: 50px;
+    height: 80px;
+    background: #ff758c;
+    border-radius: 50%;
+    position: absolute;
+    opacity: 0.8;
+    transform-origin: bottom center;
+}
+
+/* Create Petal Shape */
+.petal:nth-child(1) { transform: rotate(0deg); }
+.petal:nth-child(2) { transform: rotate(72deg); }
+.petal:nth-child(3) { transform: rotate(144deg); }
+.petal:nth-child(4) { transform: rotate(216deg); }
+.petal:nth-child(5) { transform: rotate(288deg); }
+
+.letter-text {
+    position: absolute;
+    top: -40px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 250px;
+    opacity: 0;
+    transition: 2s;
+    font-family: 'Dancing Script', cursive;
+    color: #d63384;
+    z-index: 10;
+}
+
+/* Animation Classes */
+.envelope-wrapper.open .envelope {
+    transform: translateY(100px);
+    opacity: 0;
+}
+
+.envelope-wrapper.open .flower {
+    transform: translate(-50%, -100%) scale(1.5);
+}
+
+.envelope-wrapper.open .letter-text {
+    opacity: 1;
+    top: -120px;
+}
+
+
+    </style>
+</head>
+<body>
+
+    <div class="heart-bg" id="heartContainer"></div>
+
+    <div class="glass-card">
+        <div class="emoji-row">🫂 ❤️ 🧿 😘</div>
+        <h1>Happy New Year, Beautiful</h1>
+        <span class="year-text">2026</span>
+        
+        <p class="message">
+            I want to hold your hand, share more laughs, and 
+            love you more than I did yesterday. <br> 
+            You are my forever and my always. 🎀🙈🧿💖"
+            Just Wanted To Sing A Song Haven't Sang From Past Few Months
+            ઉની ઉની ખીચડી ને એમ નાખીયું દહી ઘની બધી જોયી પણ તારા જેવી નહિ (માથા ભારે)🤭😚❤️.
+        </p>
+<div class="envelope-wrapper" onclick="openEnvelope()">
+    <div class="envelope">
+        <div class="heart-seal">💌</div>
+    </div>
+    <div class="flower">
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="petal"></div>
+    </div>
+</div>
+
+        <div class="scratch-container">
+    <div class="hidden-message">I Promise to Love You Forever!❤️💍</div>
+    <canvas id="scratchCanvas" width="300" height="100"></canvas>
+</div>
+        <button class="love-btn" onclick="celebrate()">A Small Surprise 🎁</button>
+    </div>
+    <script>
+        // Function to create floating emojis background
+        function createHearts() {
+            const container = document.getElementById('heartContainer');
+            const emojis = ['💖', '🌸', '😘', '🎀', '💌', '🙈', '💕', '🥰', '🌚', '🧿', '💋', '🫂'];
+            
+            for (let i = 0; i < 20; i++) {
+                const span = document.createElement('span');
+                span.classList.add('floating-emoji');
+                span.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+                span.style.left = Math.random() * 100 + 'vw';
+                span.style.animationDuration = (Math.random() * 3 + 4) + 's';
+                span.style.delay = Math.random() * 5 + 's';
+                container.appendChild(span);
+            }
+        }
+
+        function celebrate() {
+            alert("To the most beautiful girl in the world: My resolution for 2026 is to make you smile every single day! LOVED YOU, LOVE YOUUUUU & GONNA LOVE YOU FOREVER🙈💖");
+        }
+
+        createHearts();
+        // Keep creating them every few seconds for a continuous flow
+        setInterval(createHearts, 3000);
+
+        const canvas = document.getElementById('scratchCanvas');
+const ctx = canvas.getContext('2d');
+
+// Create the "Scratch" cover
+ctx.fillStyle = '#ffb6c1'; // Baby pink cover
+ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+// Add "Scratch Me" text on the cover
+ctx.fillStyle = '#fff';
+ctx.font = '20px Arial';
+ctx.textAlign = 'center';
+ctx.fillText('Scratch with Love ❤️', 150, 60);
+
+let isDrawing = false;
+
+function scratch(e) {
+    if (!isDrawing) return;
+    const rect = canvas.getBoundingClientRect();
+    const x = (e.clientX || e.touches[0].clientX) - rect.left;
+    const y = (e.clientY || e.touches[0].clientY) - rect.top;
+    
+    ctx.globalCompositeOperation = 'destination-out';
+    ctx.beginPath();
+    ctx.arc(x, y, 20, 0, Math.PI * 2);
+    ctx.fill();
+}
+
+canvas.addEventListener('mousedown', () => isDrawing = true);
+canvas.addEventListener('touchstart', () => isDrawing = true);
+window.addEventListener('mouseup', () => isDrawing = false);
+window.addEventListener('touchend', () => isDrawing = false);
+canvas.addEventListener('mousemove', scratch);
+canvas.addEventListener('touchmove', scratch);
+
+function openEnvelope() {
+    document.querySelector('.envelope-wrapper').classList.add('open');
+    
+}
+    </script>
+</body>
+</html>
